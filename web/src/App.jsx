@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { getInfo, getFixtures, requestModeSwitch, resetServer, runScan } from "./lib/api.js";
 import TopMenu, { applyFontSize } from "./top-menu/TopMenu.jsx";
+import HelpDialog from "./help-dialog/HelpDialog.jsx";
+import { HELP_SECTIONS } from "./helpContent";
 import ScanTab from "./tabs/ScanTab.jsx";
 import DiagramTab from "./tabs/DiagramTab.jsx";
 import AboutTab from "./tabs/AboutTab.jsx";
@@ -20,6 +22,7 @@ export default function App() {
   const [tab, setTab] = useState(tabFromHash);
   const [theme, setTheme] = useState(() => (["light", "dark"].includes(read("scanlab.theme", "")) ? read("scanlab.theme", "") : "system"));
   const [present, setPresent] = useState(() => read("scanlab.present", "0") === "1");
+  const [helpOpen, setHelpOpen] = useState(false);
   const [fontStep, setFontStep] = useState(() => (["S", "M", "L"].includes(read("mcpscan.font", "")) ? read("mcpscan.font", "") : "M"));
   const [run, setRun] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -95,7 +98,7 @@ export default function App() {
           fontSize={{ value: fontStep, onChange: setFontStep }}
           present={{ active: present, onToggle: () => { const v = !present; setPresent(v); write("scanlab.present", v ? "1" : "0"); } }}
           talkTrack={{ active: tab === "talk", onToggle: () => { setTab("talk"); window.location.hash = "#/talk"; } }}
-          help={{ href: "https://github.com/curtismu7/mcp-scanner-lab#readme" }}
+          help={{ onClick: () => setHelpOpen(true), title: "What this lab is, and what is simulated" }}
           version={info?.version || null}
           onReset={onReset}
         />
@@ -111,6 +114,7 @@ export default function App() {
         {tab === "about" ? <AboutTab /> : null}
         {tab === "talk" ? <TalkTrackTab /> : null}
       </main>
+      <HelpDialog isOpen={helpOpen} onClose={() => setHelpOpen(false)} sections={HELP_SECTIONS} docsUrl="https://github.com/curtismu7/mcp-scanner-lab#readme" />
 
       <footer className="page-foot muted small">
         mcp-scanner-lab · Tester tier · categories from the PingOne Privilege AI Gateway guardrails · loopback only, zero outbound calls · the scanner reports, the Privilege gateway enforces (see the AI-DEMO2 Attack Lab)
