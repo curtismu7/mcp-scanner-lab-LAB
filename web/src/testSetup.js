@@ -8,3 +8,9 @@ if (typeof globalThis.localStorage?.clear !== "function") {
     value: { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k), clear: () => store.clear() },
   });
 }
+
+// The vendored floating-dialog suite renders real components; without cleanup each
+// test's DOM piles onto the next and half the suite fails.
+import { cleanup } from "@testing-library/react";
+import { afterEach } from "vitest";
+afterEach(() => { cleanup(); });
