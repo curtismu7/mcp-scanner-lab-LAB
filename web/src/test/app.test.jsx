@@ -48,16 +48,28 @@ describe("App", () => {
     expect(screen.queryByTestId("mode-modal")).toBeNull();
   });
 
-  it("a Real lab shows MOCK until /api/info answers, then REAL with its own line", async () => {
+  it("a Real lab shows no modal until /api/info answers (never a flash of MOCK), then REAL with its own line", async () => {
     let release;
     vi.spyOn(api, "getInfo").mockReturnValue(new Promise((r) => { release = r; }));
     render(<App />);
-    expect((await screen.findByTestId("mode-modal")).dataset.mode).toBe("mock");
+    await screen.findByTestId("mode-badge");
+    await new Promise((r) => setTimeout(r, 50));
+    expect(screen.queryByTestId("mode-modal")).toBeNull();
     release({ ...INFO_MOCK, source: "real" });
+    await screen.findByTestId("mode-modal");
     await waitFor(() => expect(screen.getByTestId("mode-modal").dataset.mode).toBe("real"));
     expect(screen.getByTestId("mode-modal")).toHaveTextContent("REAL");
     expect(screen.getByTestId("mode-modal")).toHaveTextContent(MODE_LINES.real);
     expect(screen.getByTestId("mode-modal")).toHaveTextContent(/never blocks/);
+    expect(screen.getByTestId("mode-modal")).toHaveTextContent(/never reaches a real MCP server or the gateway/);
+  });
+
+  it("when /api/info fails the mode is not known, so neither MOCK nor REAL is claimed", async () => {
+    vi.spyOn(api, "getInfo").mockRejectedValue(new Error("down"));
+    render(<App />);
+    await screen.findByRole("alert");
+    await new Promise((r) => setTimeout(r, 50));
+    expect(screen.queryByTestId("mode-modal")).toBeNull();
   });
 
   it("shell bar: brand, Mock badge, nav pills and the TopMenu in header.shell-bar; main holds no simulation banner; Scan is the one primary", async () => {

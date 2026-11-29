@@ -9,9 +9,10 @@ import ModeModal from "./mode-modal/ModeModal.jsx";
 
 export const TABS = [["scan", "Scanner"], ["diagram", "How it fits"], ["about", "About"], ["talk", "Talk track"]];
 // The one-line facts the old banner carried: what runs on what, zero outbound, and that the scanner reports and never blocks.
+// The modal passes mode={null} (shows nothing) until /api/info has answered, and when it fails.
 export const MODE_LINES = {
   mock: "SIMULATED: the scanner runs on built-in demo fixtures, in-process, with no tenant and no outbound network. It reports and never blocks; the Privilege gateway enforces.",
-  real: "The scanner runs on the tool metadata, Agent Card and tool-call JSON you paste in, still in-process with zero outbound calls. It reports and never blocks; the Privilege gateway enforces.",
+  real: "The scanner runs its built-in keyword and shape heuristics on the tool metadata, Agent Card and tool-call JSON you paste in, still in-process with zero outbound calls: it never reaches a real MCP server or the gateway. It reports and never blocks; the Privilege gateway enforces.",
 };
 const read = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* not remembered */ } };
@@ -117,7 +118,7 @@ export default function App() {
       <footer className="page-foot muted small">
         mcp-scanner-lab · Tester tier · categories from the PingOne Privilege AI Gateway guardrails · loopback only, zero outbound calls · the scanner reports, the Privilege gateway enforces (see the AI-DEMO2 Attack Lab)
       </footer>
-      <ModeModal mode={info?.source === "real" ? "real" : "mock"} lines={MODE_LINES} storageKey="scan-mode" />
+      <ModeModal mode={!info ? null : info.source === "real" ? "real" : "mock"} lines={MODE_LINES} storageKey="scan-mode" />
     </div>
   );
 }
