@@ -17,12 +17,12 @@ export const HELP_SECTIONS = [
     body: [
       "Four tabs in the header nav: Scanner (pick or paste an input and run it), How it fits (diagram), About, and Talk track.",
       "The top menu has the Mock | Real mode toggle, theme (system/light/dark), font size, Present (P) (Esc leaves), the Talk track entry that opens the Talk track tab, Help, the version and Reset (clears run history, back to Mock).",
-      "The banner under the header states the mode on every tab; the mode badge next to the title says Mock or Real. After a scan you get a findings count by category, announced politely for screen readers."
+      "The Real-or-mock modal states MOCK or REAL when the page opens and when the mode changes; the mode badge next to the title keeps saying Mock or Real. After a scan you get a findings count by category, announced politely for screen readers."
     ]
   },
   {
     heading: "Mode honesty",
-    body: "The banner opens MOCK mode. SIMULATED: the scanner runs on the built-in demo fixtures... and says the scanner reports, it never blocks. Real changes only the input source: your pasted data replaces the fixtures, with the same heuristics, same in-process sandbox. Neither mode contacts a gateway, a tenant or the network."
+    body: "The opening modal says MOCK mode. SIMULATED: the scanner runs on the built-in demo fixtures... and says the scanner reports, it never blocks. Real changes only the input source: your pasted data replaces the fixtures, with the same heuristics, same in-process sandbox. Neither mode contacts a gateway, a tenant or the network."
   },
   {
     heading: "What this lab is not",
