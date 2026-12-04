@@ -12,6 +12,7 @@ services:
       PORT: "7650"
       SCANLAB_BIND: 0.0.0.0
       LAB_ALLOWED_HOSTS: ${LAB_ALLOWED_HOSTS:-mcp-scanner.local.ping-devops.com,local.ping-devops.com}
+      SHELF_URL: ${SHELF_URL:-https://local.ping-devops.com:8443/demo-shelf}
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]

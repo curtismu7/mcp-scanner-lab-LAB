@@ -8,6 +8,7 @@ import DiagramTab from "./tabs/DiagramTab.jsx";
 import AboutTab from "./tabs/AboutTab.jsx";
 import TalkTrackTab from "./tabs/TalkTrackTab.jsx";
 import ModeModal from "./mode-modal/ModeModal.jsx";
+import ShelfLink from "./components/ShelfLink.jsx";
 
 export const TABS = [["scan", "Scanner"], ["diagram", "How it fits"], ["about", "About"], ["talk", "Talk track"]];
 // The one-line facts the old banner carried: what runs on what, zero outbound, and that the scanner reports and never blocks.
@@ -105,7 +106,9 @@ export default function App() {
           help={{ onClick: () => setHelpOpen(true), title: "What this lab is, and what is simulated" }}
           version={info?.version || null}
           onReset={onReset}
-        />
+        >
+          <ShelfLink />
+        </TopMenu>
       </header>
 
       <main id="main" className="page" tabIndex={-1}>
