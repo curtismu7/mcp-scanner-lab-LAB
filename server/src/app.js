@@ -11,6 +11,7 @@ import { createMode, MODES } from './mode.js';
 import { workspaceId, newWorkspaceId } from './workspace.js';
 import { scanTools, scanContent, validateToolCall, scanAgentCard, CATEGORIES } from './scanner.js';
 import { buildDiagram } from './diagramData.js';
+import { mountShelfRoute } from './shelfLink.js';
 import { POISONED_MCP, POISONED_CARD, TRANSFER_TOOL, ABUSE_ARGS, CLEAN_ARGS, CLEAN_MCP, CLEAN_CARD } from './fixtures.js';
 
 const WEB_DIST = process.env.WEB_DIST || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../web/dist');
@@ -22,7 +23,7 @@ export const BANNER = (source) => source === 'real'
 // A run record, capped per workspace so Reset and cap go together.
 const MAX_RUNS = 40;
 
-export function createApp({ health = createHealth(), mode = createMode(), fixtures = { POISONED_MCP, POISONED_CARD, TRANSFER_TOOL, ABUSE_ARGS, CLEAN_ARGS, CLEAN_MCP, CLEAN_CARD } } = {}) {
+export function createApp({ health = createHealth(), mode = createMode(), env = process.env, fixtures = { POISONED_MCP, POISONED_CARD, TRANSFER_TOOL, ABUSE_ARGS, CLEAN_ARGS, CLEAN_MCP, CLEAN_CARD } } = {}) {
   const app = express();
   app.disable('x-powered-by');
   app.use(hostCheck);
@@ -95,6 +96,9 @@ export function createApp({ health = createHealth(), mode = createMode(), fixtur
     runs.delete(workspaceId(req));
     return res.json({ ok: true, banner: BANNER(mode.source()), source: mode.source() });
   });
+
+  // GET /api/shelf: the Demo Shelf URL for the header's Shelf link (shared/shelf-link-server; SHELF_URL, null when unset).
+  mountShelfRoute(api, { env });
 
   app.use('/api', api);
   app.use(express.static(WEB_DIST));
